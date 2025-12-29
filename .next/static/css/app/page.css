@@ -1,0 +1,1241 @@
+/*!***************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[12].oneOf[7].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[12].oneOf[7].use[3]!./app/home.module.css ***!
+  \***************************************************************************************************************************************************************************************************************************************************************/
+.home_main__ZqXmQ {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    position: relative;
+    color: #fff;
+    color: #fff;
+    /* Semi-transparent overlay to let the cinematic BG show through */
+    overflow-x: hidden;
+}
+
+/* Fixed Background Layer for Night (Nebula/Gradient) */
+.home_nightOverlay__rLnF2 {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    background: linear-gradient(-45deg, rgba(5, 5, 5, 0.7), rgba(26, 11, 46, 0.7), rgba(15, 23, 42, 0.7), rgba(0, 0, 0, 0.8));
+    background-size: 400% 400%;
+    animation: home_gradientBG__VH_c9 12s ease infinite;
+}
+
+@keyframes home_gradientBG__VH_c9 {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Ensure Stars are Fixed */
+.home_starsContainer__LeX1F {
+    position: fixed;
+    /* Changed from absolute */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    /* Above night overlay, below content */
+    overflow: hidden;
+}
+
+.home_star__EIaPe {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 5px #fff, 0 0 10px #d4af37;
+    opacity: 0;
+    animation: home_twinkle__Dn9VS ease-in-out infinite, home_moveStar__dDABQ linear infinite;
+}
+
+@keyframes home_twinkle__Dn9VS {
+
+    0%,
+    100% {
+        opacity: 0.2;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
+@keyframes home_moveStar__dDABQ {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(100px);
+    }
+}
+
+/* Animations */
+@keyframes home_fadeInUp__3JnpZ {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Navbar */
+.home_navbar__ZAGG1 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 3rem;
+    /* Slightly reduced padding for sticky state */
+    width: 100%;
+    z-index: 100;
+    /* Higher z-index to stay on top */
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: rgba(0, 0, 0, 0.6);
+    /* Semi-transparent background */
+    -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+    /* Glassmorphism effect */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    animation: home_fadeInUp__3JnpZ 0.8s ease-out forwards;
+}
+
+/* DAY MODE / SUNRISE LAYERS */
+/* DAY MODE / SUNRISE LAYERS */
+/* DAY MODE / SUNRISE LAYERS */
+.home_dawnOverlay__BS2m0 {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Vibrant Magical Dawn: Deep Purple -> Magenta -> Pink */
+    background: linear-gradient(to bottom, #1a0033, #4a0e4e, #7b2869);
+    z-index: -1.5;
+    /* Between Night (-2) and Day (-1) */
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.1s linear;
+}
+
+.home_dayOverlay__jhpHL {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Exact Reference Match: Intense Orange/Gold Sky */
+    /* UPDATED: Magical Blue Sky Day (Deep Royal Blue -> Sky Blue -> Pale Azure) */
+    background: linear-gradient(to bottom,
+            #0f2027 0%,
+            /* Deep Space/Blue Zenith */
+            #203a43 30%,
+            /* Mid Blue */
+            #2c5364 60%,
+            /* Teal/Sky Blue */
+            #4ca1af 100%
+            /* Light Horizon Blue */
+        );
+    z-index: -1;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.1s linear;
+}
+
+/* Realistic Cinematic Sun */
+.home_sunContainer__JuwE6 {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: -1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease-out;
+}
+
+/* Celestial Sun Container */
+.home_celestialSun__MUsOg {
+    position: relative;
+    width: 400px;
+    /* Base size */
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 1. Golden/Orange Core (No more pure white) */
+.home_sunCore__O1ixF {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    /* Gradient from bright yellow center to orange edge */
+    background: radial-gradient(circle, #ffe259 0%, #ffa751 100%);
+    border-radius: 50%;
+    /* Orange glow instead of white */
+    box-shadow: 0 0 50px rgba(255, 140, 0, 0.8), inset 0 0 20px rgba(255, 255, 0, 0.5);
+    z-index: 10;
+}
+
+/* 2. Inner Golden Bloom */
+.home_sunInnerGlow__QFfd7 {
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    background: radial-gradient(circle, rgba(255, 200, 0, 0.6) 0%, rgba(255, 69, 0, 0.3) 70%, transparent 100%);
+    border-radius: 50%;
+    filter: blur(20px);
+    z-index: 5;
+    animation: home_pulseGlow__SRrqF 4s ease-in-out infinite alternate;
+}
+
+/* 3. Massive Atmospheric Haze */
+.home_sunOuterGlow__HkxLd {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(255, 140, 0, 0.3) 0%, rgba(255, 0, 0, 0.1) 60%, transparent 80%);
+    border-radius: 50%;
+    filter: blur(60px);
+    z-index: 1;
+    mix-blend-mode: screen;
+}
+
+/* 4. Magical Halo Ring (Subtle rotation) */
+.home_sunHaloRing__1cfA_ {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    border-top: 2px solid rgba(255, 165, 0, 0.8);
+    border-radius: 50%;
+    z-index: 8;
+    filter: blur(1px);
+    animation: home_haloRotate__dDZWu 20s linear infinite;
+}
+
+@keyframes home_pulseGlow__SRrqF {
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+}
+
+@keyframes home_haloRotate__dDZWu {
+    0% {
+        transform: rotate(0deg) scale(1);
+    }
+
+    50% {
+        transform: rotate(180deg) scale(1.05);
+    }
+
+    100% {
+        transform: rotate(360deg) scale(1);
+    }
+}
+
+.home_sunSvg__Z1uM7 {
+    width: 300px;
+    height: 300px;
+    /* Bright white/gold glow */
+    filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.9)) drop-shadow(0 0 60px rgba(255, 215, 0, 0.8));
+    animation: home_sunPulse__Nli0p 8s ease-in-out infinite;
+    z-index: 1;
+}
+
+.home_sunGlowRing__elIyQ {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, rgba(255, 165, 0, 0.1) 40%, transparent 70%);
+    z-index: 0;
+    animation: home_sunGlowPulse__x_vk5 10s infinite alternate;
+}
+
+@keyframes home_sunGlowPulse__x_vk5 {
+    0% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+@keyframes home_sunGlow__sRw40 {
+    0% {
+        transform: scale(1);
+        filter: blur(15px) brightness(1);
+    }
+
+    100% {
+        transform: scale(1.05);
+        filter: blur(20px) brightness(1.2);
+    }
+}
+
+@keyframes home_rotateRays__e9w6S {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+/* Enchanted Dust */
+.home_dust__GUL9B {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+    animation: home_drift__9kwYA ease-in-out infinite alternate;
+}
+
+.home_navLogo__vV5tf {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.home_logoCircle__4ne_L {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, #d4af37, #8a6e2f);
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+}
+
+.home_navBrand__q98Wj {
+    font-family: var(--font-cinzel);
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #fff;
+}
+
+.home_navLinks__EDmxs {
+    display: flex;
+    gap: 2.5rem;
+}
+
+.home_navLink__C17Kx {
+    font-family: var(--font-lato);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #aaa;
+    transition: color 0.3s ease;
+}
+
+.home_navLink__C17Kx:hover {
+    color: #d4af37;
+}
+
+.home_navActions__yK5nt {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.home_signInBtn__eRYhr {
+    background: none;
+    border: 1px solid #444;
+    color: #ccc;
+    padding: 0.5rem 1.2rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: var(--font-lato);
+    font-size: 0.85rem;
+    transition: all 0.3s;
+}
+
+.home_signInBtn__eRYhr:hover {
+    border-color: #d4af37;
+    color: #d4af37;
+    background: rgba(212, 175, 55, 0.1);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+    /* Lumos Glow */
+    text-shadow: 0 0 5px #d4af37;
+}
+
+.home_getStartedBtn__vmkKT {
+    background: linear-gradient(135deg, #740001, #ae0001);
+    /* Gryffindor Red */
+    border: 1px solid #eeba30;
+    /* Gryffindor Gold */
+    color: #ffd700;
+    padding: 0.5rem 1.2rem;
+    border-radius: 6px;
+    cursor: none;
+    /* For magic cursor */
+    font-family: var(--font-cinzel);
+    font-size: 0.9rem;
+    font-weight: 700;
+    box-shadow: 0 0 10px rgba(174, 0, 1, 0.4);
+    transition: all 0.3s;
+}
+
+.home_getStartedBtn__vmkKT:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 0 25px rgba(238, 186, 48, 0.6), inset 0 0 10px rgba(238, 186, 48, 0.4);
+    background: linear-gradient(135deg, #850001, #c50001);
+}
+
+/* Hero Section */
+.home_hero__o4ZPq {
+    flex: 1 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding-bottom: 0;
+    padding-top: 12rem;
+    /* Adjusted to 12rem to clearly push KIT-CBE below fixed 60px+ navbar */
+    /* Balance layout */
+}
+
+.home_subLabel__YbZgn {
+    font-family: var(--font-lato);
+    font-size: 0.9rem;
+    letter-spacing: 4px;
+    color: #888;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: home_fadeInUp__3JnpZ 0.8s ease-out 0.2s forwards;
+}
+
+.home_heroTitle__LI4Uj {
+    font-family: 'Harry Potter', var(--font-cinzel), serif;
+    font-size: clamp(4rem, 10vw, 8rem);
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    /* Harry Potter Gold */
+    background: linear-gradient(180deg, #ffd700 0%, #d4af37 50%, #8b6914 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    margin: 0;
+    filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.5));
+    line-height: 1.1;
+    opacity: 0;
+    animation: home_fadeInUp__3JnpZ 1s ease-out 0.4s forwards;
+}
+
+.home_heroYear__JKJoX {
+    font-family: 'Harry Potter', var(--font-cinzel), serif;
+    font-size: 2.5rem;
+    color: #ffd700;
+    /* Bright Harry Potter Gold */
+    letter-spacing: 0.3em;
+    margin-top: 1rem;
+    font-weight: 400;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    opacity: 0;
+    animation: home_fadeInUp__3JnpZ 1s ease-out 0.6s forwards;
+}
+
+.home_heroDate__fVP1a {
+    font-family: var(--font-lato);
+    font-size: 1rem;
+    letter-spacing: 3px;
+    color: #ccc;
+    margin-top: 0.5rem;
+    text-transform: uppercase;
+    max-width: 200px;
+    line-height: 1.5;
+    opacity: 0;
+    animation: home_fadeInUp__3JnpZ 1s ease-out 0.8s forwards;
+}
+
+/* Countdown */
+.home_countdownWrapper__aVZoj {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    align-items: center;
+    opacity: 0;
+    animation: home_fadeInUp__3JnpZ 1s ease-out 1s forwards;
+}
+
+.home_timeUnit__rCEsl {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* Guest Section */
+.home_guestSection__jgNDu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 0;
+    padding-bottom: 0;
+    padding-top: 1rem;
+    width: 100%;
+}
+
+.home_guestTitle__R9wZI {
+    font-family: 'Harry Potter', var(--font-cinzel), serif;
+    font-size: 2.5rem;
+    color: #ffd700;
+    /* Harry Potter Gold */
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 4rem;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.6), 0 0 30px rgba(212, 175, 55, 0.4);
+    opacity: 0;
+    animation: home_fadeInUp__3JnpZ 1s ease-out 1.5s forwards;
+}
+
+.home_guestContainer__sZR_2 {
+    display: flex;
+    gap: 6rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.home_guestCard__L0FcB {
+    width: 250px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    animation: home_fadeInUp__3JnpZ 1s ease-out 2s forwards;
+    transition: transform 0.3s;
+}
+
+.home_guestCard__L0FcB:hover {
+    transform: translateY(-10px);
+}
+
+.home_guestImage__Fl4Tg {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.2));
+    mix-blend-mode: screen;
+    /* Removes black, keeps white silhouette */
+}
+
+@media (max-width: 768px) {
+    .home_guestContainer__sZR_2 {
+        gap: 3rem;
+    }
+}
+
+.home_timeValue__rudzo {
+    font-family: var(--font-lato);
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: #e0e0e0;
+}
+
+.home_timeLabel__Fb0NK {
+    font-family: var(--font-lato);
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    color: #d4af37;
+    /* Gold label */
+    text-transform: uppercase;
+}
+
+.home_separator__RcQ29 {
+    font-size: 2rem;
+    color: #333;
+    margin-top: -20px;
+}
+
+@media (max-width: 768px) {
+    .home_navbar__ZAGG1 {
+        padding: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .home_navLinks__EDmxs {
+        display: none;
+        /* Hide on mobile for now */
+    }
+
+    .home_countdownWrapper__aVZoj {
+        gap: 1.5rem;
+        margin-top: 2rem;
+    }
+
+    .home_timeValue__rudzo {
+        font-size: 1.5rem;
+    }
+}
+
+/* Prizes Section */
+.home_prizesSection__7R1Ne {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 0;
+    /* Spacing from previous section */
+    margin-bottom: 0;
+    padding-top: 1rem;
+    width: 100%;
+}
+
+.home_prizesTitle__RhGPy {
+    font-family: 'Harry Potter', var(--font-cinzel), serif;
+    font-size: 3rem;
+    color: #ffd700;
+    /* Harry Potter Gold */
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 2rem;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.6), 0 0 30px rgba(212, 175, 55, 0.4);
+    opacity: 0;
+}
+
+.home_prizesSection__7R1Ne.home_visible__xJnsT .home_prizesTitle__RhGPy {
+    animation: home_fadeInUp__3JnpZ 1s ease-out 0.5s forwards;
+}
+
+.home_potWrapper__CXjcF {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 300px;
+    /* Constrain width for coins */
+}
+
+.home_potImage__8LsKS {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.4));
+    z-index: 2;
+    mix-blend-mode: screen;
+    /* This removes the black background */
+    animation: home_potFloat__7G1tG 4s ease-in-out infinite;
+}
+
+@keyframes home_potFloat__7G1tG {
+
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+        filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.4));
+    }
+
+    50% {
+        transform: translateY(-10px) scale(1.02);
+        filter: drop-shadow(0 0 50px rgba(212, 175, 55, 0.8));
+    }
+}
+
+.home_coinsImage__tK7wG {
+    width: 250px;
+    /* Slightly larger for the bag */
+    height: auto;
+    margin-bottom: 1rem;
+    mix-blend-mode: screen;
+    /* Remove black background */
+    filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.3));
+    opacity: 0;
+}
+
+.home_prizesSection__7R1Ne.home_visible__xJnsT .home_coinsImage__tK7wG {
+    animation: home_fadeInUp__3JnpZ 1s ease-out 0.5s forwards, home_coinsPulse__iq9qb 3s ease-in-out infinite 1.5s;
+}
+
+@keyframes home_coinsPulse__iq9qb {
+
+    0%,
+    100% {
+        filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.4));
+        transform: scale(1);
+    }
+
+    50% {
+        filter: drop-shadow(0 0 35px rgba(255, 215, 0, 0.9));
+        transform: scale(1.02);
+    }
+}
+
+.home_moneyCounter__2S5mN {
+    font-family: var(--font-lato);
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: #fff;
+    margin-top: 1rem;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    z-index: 3;
+}
+
+/* Falling Coins Animation */
+.home_fallingCoin__aLPA2 {
+    position: absolute;
+    top: -100px;
+    width: 15px;
+    height: 15px;
+    background: radial-gradient(#ffd700, #b8860b);
+    border-radius: 50%;
+    box-shadow: 0 0 5px gold;
+    z-index: 1;
+    /* Behind pot front but visible falling in */
+    animation: home_dropCoin__vn6TW linear infinite;
+}
+
+@keyframes home_dropCoin__vn6TW {
+    0% {
+        top: -50px;
+        opacity: 0;
+        transform: rotate(0deg);
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    80% {
+        opacity: 1;
+    }
+
+    100% {
+        top: 150px;
+        /* Fall into pot */
+        opacity: 0;
+        transform: rotate(360deg);
+    }
+
+    100% {
+        top: 150px;
+        /* Fall into pot */
+        opacity: 0;
+        transform: rotate(360deg);
+    }
+}
+
+/* Magical Divider - Animated Moving Pattern with UDHAYAM Logo */
+.home_sectionDivider___sG75 {
+    border: none;
+    height: 80px;
+    /* Increased from 60px for better visibility */
+    width: 100%;
+    margin: 5rem auto;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.1) 50%, transparent 100%);
+}
+
+.home_sectionDivider___sG75::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    width: 200%;
+    height: 70px;
+    background-image: url('/udhayam_logo.png');
+    background-size: 300px 60px;
+    /* Increased logo size for better visibility */
+    background-repeat: repeat-x;
+    background-position: center;
+    animation: home_moveBorder__hyS8h 15s linear infinite;
+    opacity: 0.9;
+}
+
+.home_sectionDivider___sG75::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            #0f2027 0%,
+            transparent 10%,
+            transparent 90%,
+            #0f2027 100%);
+    pointer-events: none;
+}
+
+@keyframes home_moveBorder__hyS8h {
+    0% {
+        transform: translateY(-50%) translateX(0);
+    }
+
+    100% {
+        transform: translateY(-50%) translateX(-50%);
+    }
+}
+
+/* Wand Divider Base - Transparent Background */
+.home_wandDivider__XY8Cb {
+    position: relative;
+    width: 100%;
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 1.5rem 0;
+    overflow: visible;
+    background: transparent;
+    /* No background - transparent to show stars/space behind */
+}
+
+/* Wand Divider Image */
+.home_wandDividerImage__5mCNn {
+    width: 100%;
+    max-width: 1600px;
+    height: auto;
+    max-height: 200px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    /* Ensure image maintains aspect ratio and is centered */
+}
+
+
+/* Magical Cursor (Lumos Tip) */
+.home_magicCursor__hXQAd {
+    position: fixed;
+    width: 12px;
+    height: 12px;
+    background: #e0f7fa;
+    /* Lumos Blue-White */
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+    box-shadow: 0 0 10px #e0f7fa, 0 0 20px #00e5ff;
+    transition: width 0.2s, height 0.2s, background-color 0.2s, box-shadow 0.2s;
+    mix-blend-mode: screen;
+}
+
+/* Hover State (Interacting) */
+.home_magicCursor__hXQAd.home_hover__mseo3 {
+    width: 24px;
+    height: 24px;
+    background: #ffd700;
+    /* Gold */
+    box-shadow: 0 0 15px #ffd700, 0 0 30px #ffa500;
+    mix-blend-mode: normal;
+    /* Stand out more */
+}
+
+/* Click State (Burst) */
+.home_magicCursor__hXQAd.home_click__pob20 {
+    transform: translate(-50%, -50%) scale(0.8);
+    box-shadow: 0 0 30px #fff, 0 0 60px #fff;
+}
+
+
+.home_magicSpark__80PM_ {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    box-shadow: 0 0 4px currentColor;
+    will-change: transform, opacity;
+}
+
+.home_magicGlow___1qED {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9997;
+    /* Behind sparks */
+    filter: blur(5px);
+    /* Softer mist */
+    background: radial-gradient(circle, rgba(224, 247, 250, 0.8) 0%, rgba(224, 247, 250, 0) 70%);
+    /* Radial fade */
+    box-shadow: 0 0 5px #e0f7fa;
+    mix-blend-mode: screen;
+    /* Realistic light addition */
+    will-change: transform, opacity;
+}
+
+@keyframes home_sparkFade__TzfqP {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    100% {
+        transform: translate(-50%, -50%) translate(var(--rx, 10px), var(--ry, 10px)) scale(0);
+    }
+}
+
+/* Canvas Cursor */
+.home_canvasCursor___JZi5 {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    mix-blend-mode: screen;
+    /* Magic glow effect */
+}
+
+/* Countdown Timer Section */
+.home_countdownSection__nKqMT {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+    margin-top: 2rem;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.home_countdownTitle__DMETE {
+    font-family: var(--font-lato), sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin-bottom: 3rem;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    animation: home_fadeInUp__3JnpZ 1s ease-out forwards;
+    opacity: 0;
+}
+
+/* Hourglass Container */
+.home_hourglassContainer__crTMW {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 500px;
+}
+
+/* Glow behind hourglass */
+.home_hourglassGlow__2l6w4 {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.3) 0%, rgba(212, 175, 55, 0.1) 50%, transparent 100%);
+    border-radius: 50%;
+    filter: blur(40px);
+    animation: home_glowPulse__UgkEG 3s ease-in-out infinite;
+    z-index: 0;
+}
+
+@keyframes home_glowPulse__UgkEG {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.6;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+}
+
+/* Ornate Hourglass */
+.home_hourglass__I552x {
+    position: relative;
+    width: 300px;
+    height: 400px;
+    z-index: 1;
+    animation: home_hourglassFloat__7ik8Z 4s ease-in-out infinite;
+}
+
+/* Decorative Filigree Patterns */
+.home_hourglass__I552x::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 400px;
+    background: 
+        radial-gradient(circle at 50% 15%, transparent 20%, rgba(212, 175, 55, 0.3) 21%, rgba(212, 175, 55, 0.3) 22%, transparent 23%),
+        radial-gradient(circle at 30% 15%, transparent 15%, rgba(212, 175, 55, 0.2) 16%, rgba(212, 175, 55, 0.2) 17%, transparent 18%),
+        radial-gradient(circle at 70% 15%, transparent 15%, rgba(212, 175, 55, 0.2) 16%, rgba(212, 175, 55, 0.2) 17%, transparent 18%),
+        radial-gradient(circle at 50% 85%, transparent 20%, rgba(212, 175, 55, 0.3) 21%, rgba(212, 175, 55, 0.3) 22%, transparent 23%),
+        radial-gradient(circle at 30% 85%, transparent 15%, rgba(212, 175, 55, 0.2) 16%, rgba(212, 175, 55, 0.2) 17%, transparent 18%),
+        radial-gradient(circle at 70% 85%, transparent 15%, rgba(212, 175, 55, 0.2) 16%, rgba(212, 175, 55, 0.2) 17%, transparent 18%);
+    pointer-events: none;
+    z-index: 3;
+}
+
+@keyframes home_hourglassFloat__7ik8Z {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(1deg);
+    }
+}
+
+/* Top Chamber */
+.home_hourglassTop__P1pln {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px;
+    height: 120px;
+    background: linear-gradient(135deg, #d4af37 0%, #b8860b 50%, #8b6914 100%);
+    border-radius: 50% 50% 0 0;
+    box-shadow:
+        inset 0 -20px 30px rgba(0, 0, 0, 0.5),
+        0 0 30px rgba(212, 175, 55, 0.6),
+        inset 0 10px 20px rgba(255, 255, 255, 0.2);
+    border: 3px solid #ffd700;
+    border-bottom: none;
+    overflow: hidden;
+}
+
+/* Sand in top chamber */
+.home_sandTop__ED_Ox {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60%;
+    background: linear-gradient(to bottom, #f4d03f 0%, #d4af37 50%, #b8860b 100%);
+    border-radius: 0 0 50% 50%;
+    animation: home_sandFlow__ya5aG 8s linear infinite;
+}
+
+@keyframes home_sandFlow__ya5aG {
+    0% {
+        height: 60%;
+    }
+    100% {
+        height: 0%;
+    }
+}
+
+/* Central Column with Countdown */
+.home_hourglassCenter__6YrAd {
+    position: absolute;
+    top: 120px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 160px;
+    background: linear-gradient(135deg, #d4af37 0%, #b8860b 50%, #8b6914 100%);
+    border-left: 3px solid #ffd700;
+    border-right: 3px solid #ffd700;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+        inset 0 0 20px rgba(0, 0, 0, 0.3),
+        0 0 20px rgba(212, 175, 55, 0.5);
+}
+
+/* Countdown Display */
+.home_countdownDisplay__C5otj {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    background: linear-gradient(135deg, #f8f8f8 0%, #e8e8e8 100%);
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 2px solid #d4af37;
+    box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.1),
+        0 0 15px rgba(212, 175, 55, 0.4);
+    margin-bottom: 8px;
+}
+
+.home_countdownNumber__UG3Bq {
+    font-family: 'Courier New', monospace;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    min-width: 32px;
+    text-align: center;
+    background: #fff;
+    padding: 4px 6px;
+    border-radius: 4px;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+    animation: home_numberFlip__uRgSB 1s ease-in-out;
+}
+
+@keyframes home_numberFlip__uRgSB {
+    0% {
+        transform: rotateX(0deg);
+    }
+    50% {
+        transform: rotateX(90deg);
+    }
+    100% {
+        transform: rotateX(0deg);
+    }
+}
+
+.home_countdownSeparator__mPb2k {
+    font-family: 'Courier New', monospace;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #d4af37;
+    animation: home_blink__tBDSN 1s infinite;
+}
+
+@keyframes home_blink__tBDSN {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.3;
+    }
+}
+
+.home_countdownLabels__zGsmQ {
+    display: flex;
+    gap: 8px;
+    font-family: var(--font-lato), sans-serif;
+    font-size: 0.6rem;
+    font-weight: 700;
+    color: #d4af37;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.home_countdownLabels__zGsmQ span {
+    min-width: 32px;
+    text-align: center;
+}
+
+/* Bottom Chamber */
+.home_hourglassBottom__4L3gI {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px;
+    height: 120px;
+    background: linear-gradient(135deg, #d4af37 0%, #b8860b 50%, #8b6914 100%);
+    border-radius: 0 0 50% 50%;
+    box-shadow:
+        inset 0 20px 30px rgba(0, 0, 0, 0.5),
+        0 0 30px rgba(212, 175, 55, 0.6),
+        inset 0 -10px 20px rgba(255, 255, 255, 0.2);
+    border: 3px solid #ffd700;
+    border-top: none;
+    overflow: hidden;
+}
+
+/* Sand in bottom chamber */
+.home_sandBottom__a9FFW {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 0%;
+    background: linear-gradient(to top, #f4d03f 0%, #d4af37 50%, #b8860b 100%);
+    border-radius: 50% 50% 0 0;
+    animation: home_sandFill__1u5sm 8s linear infinite;
+}
+
+@keyframes home_sandFill__1u5sm {
+    0% {
+        height: 0%;
+    }
+    100% {
+        height: 60%;
+    }
+}
+
+/* Gemstones */
+.home_gemstone__Tr31u {
+    position: absolute;
+    width: 20px;
+    height: 28px;
+    background: linear-gradient(135deg, #00d4aa 0%, #00a085 50%, #006b5c 100%);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    box-shadow:
+        0 0 15px rgba(0, 212, 170, 0.8),
+        inset 0 2px 5px rgba(255, 255, 255, 0.3),
+        inset 0 -2px 5px rgba(0, 0, 0, 0.3);
+    animation: home_gemstoneGlow__LnLKI 2s ease-in-out infinite;
+    z-index: 2;
+}
+
+@keyframes home_gemstoneGlow__LnLKI {
+    0%, 100% {
+        box-shadow:
+            0 0 15px rgba(0, 212, 170, 0.8),
+            inset 0 2px 5px rgba(255, 255, 255, 0.3),
+            inset 0 -2px 5px rgba(0, 0, 0, 0.3);
+    }
+    50% {
+        box-shadow:
+            0 0 25px rgba(0, 212, 170, 1),
+            0 0 35px rgba(0, 212, 170, 0.6),
+            inset 0 2px 5px rgba(255, 255, 255, 0.5),
+            inset 0 -2px 5px rgba(0, 0, 0, 0.3);
+    }
+}
+
+.home_gemstone1__X_ekJ {
+    top: 20px;
+    left: 20px;
+    animation-delay: 0s;
+}
+
+.home_gemstone2__Drb82 {
+    top: 20px;
+    right: 20px;
+    animation-delay: 0.5s;
+}
+
+.home_gemstone3__xcy4c {
+    bottom: 20px;
+    left: 20px;
+    animation-delay: 1s;
+}
+
+.home_gemstone4__3bTxI {
+    bottom: 20px;
+    right: 20px;
+    animation-delay: 1.5s;
+}
